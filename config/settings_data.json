@@ -16,14 +16,50 @@
     "cart_type": "drawer",
     "show_cart_note": true,
     "enable_checkout_logo": true,
+    "social_instagram": "https://instagram.com/aneya.ghee",
+    "social_facebook": "https://facebook.com/aneya.ghee",
+    "social_whatsapp": "919876543210",
     "sections": {
       "header": {
         "type": "header",
-        "settings": {}
+        "settings": {
+          "menu": "main-menu",
+          "enable_sticky_header": true,
+          "logo_position": "center"
+        }
       },
       "footer": {
         "type": "footer",
-        "settings": {}
+        "settings": {
+          "brand_description": "Aneya brings you pure A2 Gir Cow Ghee, handcrafted using the traditional Bilona method. Experience the authentic taste of India in every spoonful.",
+          "show_payment_icons": true
+        },
+        "blocks": {
+          "menu-1": {
+            "type": "menu",
+            "settings": {
+              "heading": "Shop",
+              "menu": "main-menu"
+            }
+          },
+          "menu-2": {
+            "type": "menu",
+            "settings": {
+              "heading": "Help",
+              "menu": "footer"
+            }
+          },
+          "contact": {
+            "type": "contact",
+            "settings": {
+              "heading": "Contact Us",
+              "email": "hello@aneya.in",
+              "phone": "+91 98765 43210",
+              "address": "Mumbai, Maharashtra, India"
+            }
+          }
+        },
+        "block_order": ["menu-1", "menu-2", "contact"]
       }
     },
     "content_for_index": []

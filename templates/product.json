@@ -40,9 +40,9 @@
         "collapsible-1": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Ingredients",
+            "heading": "Ingredients & Nutrition",
             "icon": "leaf",
-            "content": "<p>100% Pure A2 Cow Ghee made from the milk of indigenous Gir cows.</p>",
+            "content": "<p><strong>Ingredient:</strong> 100% Pure A2 Gir Cow Ghee</p><p><strong>Nutritional Information (per 100g):</strong></p><ul><li>Energy: 900 kcal</li><li>Total Fat: 100g</li><li>Saturated Fat: 60g</li><li>Cholesterol: 300mg</li><li>Vitamin A: 3000 IU</li><li>Vitamin D: 150 IU</li><li>Vitamin E: 2.8mg</li></ul><p><em>No preservatives, no additives, no artificial colors or flavors.</em></p>",
             "page": ""
           }
         },
@@ -51,7 +51,7 @@
           "settings": {
             "heading": "How to Use",
             "icon": "info",
-            "content": "<p>Use for cooking, baking, spreading on rotis, or add a spoonful to your dal and rice. Store in a cool, dry place away from direct sunlight.</p>",
+            "content": "<p><strong>For Cooking:</strong> Use for tadka, frying, sautéing, or as a cooking medium. High smoke point (250°C) makes it perfect for Indian cooking.</p><p><strong>For Consumption:</strong> Add a spoonful to hot rice, dal, rotis, or parathas. Mix with warm milk before bedtime for better sleep.</p><p><strong>For Ayurvedic Use:</strong> Can be used for oil pulling, nasal drops (Nasya), or as per Ayurvedic recommendations.</p><p><strong>Storage:</strong> Store in a cool, dry place away from direct sunlight. No refrigeration required. Use a clean, dry spoon each time.</p><p><strong>Shelf Life:</strong> 12 months from manufacturing date.</p>",
             "page": ""
           }
         },
@@ -60,7 +60,16 @@
           "settings": {
             "heading": "Shipping & Returns",
             "icon": "truck",
-            "content": "<p>Free shipping on orders above Rs. 999. We offer hassle-free returns within 7 days of delivery.</p>",
+            "content": "<p><strong>Shipping:</strong></p><ul><li>Free shipping on orders above Rs. 999</li><li>Standard delivery: 3-5 business days</li><li>Express delivery: 1-2 business days (additional charges apply)</li><li>We ship across India</li></ul><p><strong>Returns & Refunds:</strong></p><ul><li>7-day hassle-free return policy</li><li>Product must be unused and in original packaging</li><li>Full refund within 5-7 business days of receiving the return</li></ul><p><strong>Damaged Products:</strong> If you receive a damaged product, please contact us within 24 hours with photos. We'll replace it immediately.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Why Aneya Ghee?",
+            "icon": "heart",
+            "content": "<p><strong>The Aneya Difference:</strong></p><ul><li><strong>A2 Gir Cow Milk:</strong> Sourced from indigenous Gir cows that produce A2 beta-casein protein milk</li><li><strong>Bilona Method:</strong> Traditional hand-churning process that preserves nutrients</li><li><strong>Small Batch:</strong> Made in small batches for quality control</li><li><strong>No Chemicals:</strong> 100% natural, no preservatives or additives</li><li><strong>Grainy Texture:</strong> Authentic texture that indicates pure ghee</li><li><strong>Rich Aroma:</strong> The unmistakable smell of real desi ghee</li></ul><p>It takes 25-30 liters of milk to produce just 1 liter of our ghee, making every jar truly precious.</p>",
             "page": ""
           }
         }
@@ -74,8 +83,51 @@
         "description",
         "collapsible-1",
         "collapsible-2",
-        "collapsible-3"
+        "collapsible-3",
+        "collapsible-4"
       ]
+    },
+    "benefits-section": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "What Makes Our Ghee Special",
+        "subheading": ""
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "cow",
+            "heading": "A2 Gir Cow Milk",
+            "text": "From indigenous Gir cows, known for A2 protein-rich milk"
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "handshake",
+            "heading": "Bilona Method",
+            "text": "Traditional hand-churning for maximum nutrition"
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "leaf",
+            "heading": "100% Natural",
+            "text": "No preservatives, additives, or artificial ingredients"
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "award",
+            "heading": "Premium Quality",
+            "text": "Rich, grainy texture with authentic aroma"
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
     },
     "product-recommendations": {
       "type": "product-recommendations",
@@ -85,5 +137,5 @@
       }
     }
   },
-  "order": ["main", "product-recommendations"]
+  "order": ["main", "benefits-section", "product-recommendations"]
 }

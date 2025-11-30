@@ -3,10 +3,64 @@
     "hero": {
       "type": "image-with-text",
       "settings": {
-        "heading": "Our Story",
-        "text": "Aneya was born from a simple desire - to bring back the authentic taste of ghee that our grandmothers made. In a world of mass-produced dairy, we chose to take the slow path, honoring traditional methods that have been passed down through generations.",
+        "subheading": "Our Story",
+        "heading": "The Aneya Journey",
+        "text": "<p>Aneya was born from a simple desire - to bring back the authentic taste of ghee that our grandmothers made. In a world of mass-produced dairy, we chose to take the slow path, honoring traditional methods that have been passed down through generations.</p><p>Our name 'Aneya' means 'one who cannot be led astray' - representing our unwavering commitment to purity and tradition.</p>",
         "image_position": "right"
       }
+    },
+    "story": {
+      "type": "about-brand",
+      "settings": {
+        "subheading": "Our Beginning",
+        "heading": "From Farm to Your Table",
+        "text": "<p>It all started with a conversation with our grandmother about how ghee used to taste different - richer, more aromatic, and truly nourishing. We discovered that the secret lay in the traditional Bilona method and the milk from indigenous Gir cows.</p><p>After years of research and working with local farmers in Gujarat, we partnered with small dairy farms that raise Gir cows in their natural environment. These cows are fed natural fodder, treated with love, and never given any hormones or antibiotics.</p><p>Today, every jar of Aneya ghee represents our promise to bring you the same pure, authentic ghee that was once a staple in every Indian household.</p>",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "image_position": "left"
+      }
+    },
+    "process": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "The Bilona Process",
+        "subheading": "Traditional wisdom, modern care"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "cow",
+            "heading": "Step 1: Sourcing",
+            "text": "Fresh A2 milk collected from Gir cows raised on natural fodder"
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "clock",
+            "heading": "Step 2: Curdling",
+            "text": "Milk is boiled and set to curd overnight with natural culture"
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "handshake",
+            "heading": "Step 3: Churning",
+            "text": "Curd is hand-churned using wooden churner (Bilona) to extract butter"
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "star",
+            "heading": "Step 4: Slow Cooking",
+            "text": "Butter is slow-cooked on low flame until golden, aromatic ghee forms"
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
     },
     "main": {
       "type": "main-page",
@@ -15,7 +69,8 @@
     "values": {
       "type": "icon-blocks",
       "settings": {
-        "heading": "Our Values"
+        "heading": "Our Values",
+        "subheading": "What we stand for"
       },
       "blocks": {
         "block-1": {
@@ -23,7 +78,7 @@
           "settings": {
             "icon": "heart",
             "heading": "Authenticity",
-            "text": "We never compromise on tradition"
+            "text": "We never compromise on tradition. Every jar is made the way it has been for centuries."
           }
         },
         "block-2": {
@@ -31,20 +86,36 @@
           "settings": {
             "icon": "leaf",
             "heading": "Sustainability",
-            "text": "Ethically sourced, eco-friendly practices"
+            "text": "Ethically sourced milk, eco-friendly packaging, and support for local farmers."
           }
         },
         "block-3": {
           "type": "icon_block",
           "settings": {
-            "icon": "star",
+            "icon": "shield",
+            "heading": "Transparency",
+            "text": "We believe you have the right to know exactly what you're eating."
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "award",
             "heading": "Quality",
-            "text": "Only the finest ingredients"
+            "text": "Small batch production ensures every jar meets our exacting standards."
           }
         }
       },
-      "block_order": ["block-1", "block-2", "block-3"]
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
+    },
+    "cta": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Experience the Difference",
+        "text": "Try Aneya ghee and taste the tradition. Order your first jar today!",
+        "disclaimer": ""
+      }
     }
   },
-  "order": ["hero", "main", "values"]
+  "order": ["hero", "story", "process", "main", "values", "cta"]
 }

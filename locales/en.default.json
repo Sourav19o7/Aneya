@@ -19,12 +19,12 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Add to cart",
-      "added_to_cart": "Added to cart",
-      "buy_now": "Buy now",
+      "add_to_cart": "Add to Cart",
+      "added_to_cart": "Added to Cart!",
+      "buy_now": "Buy Now",
       "description": "Description",
       "on_sale": "Sale",
-      "sold_out": "Sold out",
+      "sold_out": "Sold Out",
       "unavailable": "Unavailable",
       "quantity": "Quantity",
       "decrease_quantity": "Decrease quantity for {{ title }}",
@@ -60,17 +60,17 @@
     "sorting": {
       "title": "Sort by",
       "featured": "Featured",
-      "best_selling": "Best selling",
+      "best_selling": "Best Selling",
       "alphabetically_az": "Alphabetically, A-Z",
       "alphabetically_za": "Alphabetically, Z-A",
-      "price_ascending": "Price, low to high",
-      "price_descending": "Price, high to low",
-      "date_ascending": "Date, old to new",
-      "date_descending": "Date, new to old"
+      "price_ascending": "Price, Low to High",
+      "price_descending": "Price, High to Low",
+      "date_ascending": "Date, Old to New",
+      "date_descending": "Date, New to Old"
     },
     "filtering": {
       "filter": "Filter",
-      "clear_all": "Clear all",
+      "clear_all": "Clear All",
       "apply": "Apply",
       "from": "From",
       "to": "To"
@@ -78,16 +78,17 @@
   },
   "cart": {
     "general": {
-      "title": "Your cart",
+      "title": "Your Cart",
       "empty": "Your cart is empty",
-      "continue_shopping": "Continue shopping",
+      "continue_shopping": "Continue Shopping",
       "note": "Add a note to your order",
-      "checkout": "Checkout",
-      "view_cart": "View cart",
+      "checkout": "Proceed to Checkout",
+      "view_cart": "View Cart",
       "remove": "Remove",
       "close_cart": "Close cart",
       "subtotal": "Subtotal",
-      "taxes_and_shipping": "Taxes and shipping calculated at checkout"
+      "taxes_and_shipping": "Taxes and shipping calculated at checkout",
+      "free_shipping_message": "Free shipping on orders above Rs. 999!"
     },
     "items": {
       "product": "Product",
@@ -111,12 +112,12 @@
       "shop_now": "Shop Now"
     },
     "featured_collection": {
-      "view_all": "View all"
+      "view_all": "View All Products"
     },
     "newsletter": {
-      "label": "Email",
+      "label": "Email address",
       "button_label": "Subscribe",
-      "success": "Thanks for subscribing!",
+      "success": "Thanks for subscribing! Check your email for a 10% discount code.",
       "error": "There was an error. Please try again."
     },
     "about": {
@@ -125,12 +126,12 @@
   },
   "templates": {
     "404": {
-      "title": "Page not found",
+      "title": "Page Not Found",
       "subtext": "The page you requested does not exist.",
-      "link": "Continue shopping"
+      "link": "Continue Shopping"
     },
     "search": {
-      "title": "Search results",
+      "title": "Search Results",
       "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
       "results_count": {
         "one": "{{ count }} result found for \"{{ terms }}\"",
@@ -142,44 +143,44 @@
       "form": {
         "name": "Name",
         "email": "Email",
-        "phone": "Phone number",
+        "phone": "Phone Number",
         "message": "Message",
-        "send": "Send",
-        "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+        "send": "Send Message",
+        "success": "Thanks for contacting us! We'll get back to you within 24 hours."
       }
     }
   },
   "customer": {
     "account": {
       "title": "My Account",
-      "orders": "Order history",
+      "orders": "Order History",
       "addresses": "Addresses",
-      "details": "Account details",
-      "logout": "Log out"
+      "details": "Account Details",
+      "logout": "Log Out"
     },
     "login": {
       "title": "Login",
       "email": "Email",
       "password": "Password",
       "forgot_password": "Forgot your password?",
-      "sign_in": "Sign in",
-      "create_account": "Create account",
-      "guest_title": "Continue as guest"
+      "sign_in": "Sign In",
+      "create_account": "Create Account",
+      "guest_title": "Continue as Guest"
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
       "email": "Email",
       "password": "Password",
-      "create": "Create"
+      "create": "Create Account"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Order History",
       "order_number": "Order",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Payment Status",
+      "fulfillment_status": "Fulfillment Status",
       "total": "Total",
       "none": "You haven't placed any orders yet."
     },
@@ -203,5 +204,18 @@
   },
   "date_formats": {
     "month_day_year": "%B %d, %Y"
+  },
+  "aneya": {
+    "product": {
+      "free_shipping": "Free shipping on orders above Rs. 999",
+      "secure_payment": "100% Secure Payment",
+      "authentic": "100% Authentic Bilona Ghee",
+      "returns": "Easy 7-day Returns"
+    },
+    "homepage": {
+      "bestseller": "Bestseller",
+      "new_arrival": "New Arrival",
+      "limited_edition": "Limited Edition"
+    }
   }
 }
