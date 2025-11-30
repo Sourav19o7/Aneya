@@ -1,0 +1,95 @@
+<section class="featured-collection" data-section-id="{{ section.id }}">
+  <div class="featured-collection__container container">
+    {%- if section.settings.heading != blank -%}
+      <div class="featured-collection__header">
+        <h2 class="featured-collection__heading section-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.collection != blank -%}
+          <a href="{{ section.settings.collection.url }}" class="featured-collection__view-all link-underline">
+            {{ 'sections.featured_collection.view_all' | t }}
+            {% render 'icon', icon: 'arrow-right', size: 'small' %}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="featured-collection__grid" style="--columns: {{ section.settings.columns_desktop }}">
+      {%- if section.settings.collection != blank -%}
+        {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+          <div class="featured-collection__item">
+            {% render 'product-card', product: product, show_vendor: section.settings.show_vendor %}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.products_to_show) -%}
+          <div class="featured-collection__item">
+            {% render 'product-card-placeholder' %}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all_button and section.settings.collection != blank -%}
+      <div class="featured-collection__footer">
+        <a href="{{ section.settings.collection.url }}" class="btn btn--secondary">
+          {{ 'sections.featured_collection.view_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Premium Ghee Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show product vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_button",
+      "default": true,
+      "label": "Show 'View all' button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

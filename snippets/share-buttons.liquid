@@ -1,0 +1,80 @@
+{%- comment -%}
+  Renders social share buttons for a product.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+
+  Usage:
+  {% render 'share-buttons', product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign share_url = product.url | prepend: request.origin
+  assign share_title = product.title | url_encode
+  assign share_image = product.featured_media | image_url: width: 600
+-%}
+
+<div class="share-buttons">
+  <span class="share-buttons__label">{{ 'products.product.share' | t }}:</span>
+
+  <div class="share-buttons__list">
+    <!-- Facebook -->
+    <a
+      href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
+      class="share-buttons__btn share-buttons__btn--facebook"
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ 'products.product.share_on_facebook' | t }}"
+    >
+      {% render 'icon', icon: 'facebook', size: 'small' %}
+    </a>
+
+    <!-- Twitter -->
+    <a
+      href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}"
+      class="share-buttons__btn share-buttons__btn--twitter"
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ 'products.product.share_on_twitter' | t }}"
+    >
+      {% render 'icon', icon: 'twitter', size: 'small' %}
+    </a>
+
+    <!-- Pinterest -->
+    <a
+      href="https://pinterest.com/pin/create/button/?url={{ share_url }}&media={{ share_image }}&description={{ share_title }}"
+      class="share-buttons__btn share-buttons__btn--pinterest"
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ 'products.product.share_on_pinterest' | t }}"
+    >
+      <svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 0a12 12 0 00-4.373 23.178c-.07-.633-.134-1.605.028-2.297l1.157-4.906s-.295-.59-.295-1.465c0-1.372.796-2.397 1.787-2.397.843 0 1.25.633 1.25 1.39 0 .848-.54 2.115-.818 3.292-.232.983.494 1.783 1.465 1.783 1.758 0 3.109-1.854 3.109-4.528 0-2.368-1.701-4.022-4.132-4.022-2.814 0-4.466 2.11-4.466 4.292 0 .85.327 1.762.736 2.258a.296.296 0 01.068.284l-.274 1.12c-.044.18-.145.22-.334.132-1.248-.58-2.028-2.402-2.028-3.866 0-3.148 2.287-6.038 6.595-6.038 3.463 0 6.156 2.468 6.156 5.764 0 3.44-2.17 6.21-5.181 6.21-1.012 0-1.963-.526-2.289-1.147l-.623 2.374c-.225.87-.834 1.96-1.241 2.625A12 12 0 1012 0z" fill="currentColor"/>
+      </svg>
+    </a>
+
+    <!-- WhatsApp -->
+    <a
+      href="https://wa.me/?text={{ share_title }}%20{{ share_url }}"
+      class="share-buttons__btn share-buttons__btn--whatsapp"
+      target="_blank"
+      rel="noopener"
+      aria-label="Share on WhatsApp"
+    >
+      {% render 'icon', icon: 'whatsapp', size: 'small' %}
+    </a>
+
+    <!-- Copy link -->
+    <button
+      type="button"
+      class="share-buttons__btn share-buttons__btn--copy"
+      data-copy-url="{{ share_url }}"
+      aria-label="{{ 'products.product.copy_link' | t }}"
+    >
+      <svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</div>

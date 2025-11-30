@@ -1,0 +1,31 @@
+{
+  "current": {
+    "color_primary": "#8B6914",
+    "color_secondary": "#2C5530",
+    "color_accent": "#D4A84B",
+    "color_background": "#FFFEF9",
+    "color_text": "#1A1A1A",
+    "color_text_light": "#666666",
+    "color_button_bg": "#8B6914",
+    "color_button_text": "#FFFFFF",
+    "color_button_hover": "#6B5210",
+    "heading_font": "playfair_display_n4",
+    "body_font": "lato_n4",
+    "body_font_size": 16,
+    "logo_width": 150,
+    "cart_type": "drawer",
+    "show_cart_note": true,
+    "enable_checkout_logo": true,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
+  }
+}

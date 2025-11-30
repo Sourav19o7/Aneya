@@ -1,0 +1,155 @@
+<section class="icon-blocks" data-section-id="{{ section.id }}">
+  <div class="icon-blocks__container container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="icon-blocks__heading section-heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="icon-blocks__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <div class="icon-blocks__grid" style="--columns: {{ section.blocks.size | at_most: 4 }}">
+      {%- for block in section.blocks -%}
+        <div class="icon-block" {{ block.shopify_attributes }}>
+          <div class="icon-block__icon">
+            {% render 'icon', icon: block.settings.icon, size: 'large' %}
+          </div>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="icon-block__heading">{{ block.settings.heading }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="icon-block__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Icon Blocks",
+  "tag": "section",
+  "class": "section-icon-blocks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Aneya Difference"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_block",
+      "name": "Icon Block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "leaf",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "cow",
+              "label": "Cow"
+            },
+            {
+              "value": "handshake",
+              "label": "Handshake"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Description of this feature"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon Blocks",
+      "blocks": [
+        {
+          "type": "icon_block",
+          "settings": {
+            "icon": "leaf",
+            "heading": "100% Natural",
+            "text": "No preservatives, no additives - just pure ghee"
+          }
+        },
+        {
+          "type": "icon_block",
+          "settings": {
+            "icon": "cow",
+            "heading": "A2 Cow Milk",
+            "text": "Sourced from indigenous Gir cows"
+          }
+        },
+        {
+          "type": "icon_block",
+          "settings": {
+            "icon": "handshake",
+            "heading": "Traditional Method",
+            "text": "Authentic Bilona churning process"
+          }
+        },
+        {
+          "type": "icon_block",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "Small batch, artisan crafted"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

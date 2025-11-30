@@ -1,0 +1,53 @@
+{%- comment -%}
+  Renders the price of a product or variant.
+
+  Accepts:
+  - product: {Object} Product or line item Liquid object
+  - use_variant: {Boolean} Use variant pricing (for line items)
+
+  Usage:
+  {% render 'price', product: product %}
+  {% render 'price', product: line_item, use_variant: true %}
+{%- endcomment -%}
+
+{%- liquid
+  if use_variant
+    assign target = product.variant
+    assign compare_at_price = product.variant.compare_at_price
+    assign price = product.final_price
+  else
+    assign target = product.selected_or_first_available_variant | default: product
+    assign compare_at_price = target.compare_at_price
+    assign price = target.price
+  endif
+
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless product.available %} price--sold-out{% endunless %}">
+  {%- if on_sale -%}
+    <span class="price__compare">
+      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+      <s>{{ compare_at_price | money }}</s>
+    </span>
+  {%- endif -%}
+
+  <span class="price__regular{% if on_sale %} price__regular--sale{% endif %}">
+    {%- if on_sale -%}
+      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+    {%- endif -%}
+
+    {%- if product.price_varies -%}
+      {{ 'products.product.price.from_price_html' | t: price: price | money }}
+    {%- else -%}
+      {{ price | money }}
+    {%- endif -%}
+  </span>
+
+  {%- if product.available == false -%}
+    <span class="price__sold-out">{{ 'products.product.sold_out' | t }}</span>
+  {%- endif -%}
+</div>

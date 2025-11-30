@@ -1,0 +1,19 @@
+{
+  "name": "aneya-shopify-theme",
+  "version": "1.0.0",
+  "description": "Shopify theme for Aneya - Premium Ghee Brand",
+  "author": "Aneya",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "shopify theme dev",
+    "push": "shopify theme push",
+    "pull": "shopify theme pull",
+    "check": "shopify theme check",
+    "share": "shopify theme share"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.0.0",
+    "@shopify/theme": "^3.0.0"
+  }
+}

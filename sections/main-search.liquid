@@ -1,0 +1,121 @@
+<section class="search-page" data-section-id="{{ section.id }}">
+  <div class="search-page__container container">
+    <h1 class="search-page__title">{{ 'templates.search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" class="search-page__form">
+      <div class="search-page__input-wrapper">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'templates.search.search' | t }}"
+          class="search-page__input"
+        >
+        <button type="submit" class="search-page__submit">
+          {% render 'icon', icon: 'search' %}
+        </button>
+      </div>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="search-page__results-count">
+          {{ 'templates.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        </p>
+
+        <div class="search-page__grid" style="--columns: {{ section.settings.columns_desktop }}">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}
+                <div class="search-page__item">
+                  {% render 'product-card', product: item, image_ratio: section.settings.image_ratio %}
+                </div>
+              {%- when 'article' -%}
+                <div class="search-page__item">
+                  <article class="article-card">
+                    {%- if item.image -%}
+                      <a href="{{ item.url }}" class="article-card__image-link">
+                        <img
+                          src="{{ item.image | image_url: width: 400 }}"
+                          alt="{{ item.image.alt | default: item.title }}"
+                          width="400"
+                          height="300"
+                          loading="lazy"
+                          class="article-card__image"
+                        >
+                      </a>
+                    {%- endif -%}
+                    <div class="article-card__content">
+                      <h3 class="article-card__title">
+                        <a href="{{ item.url }}">{{ item.title }}</a>
+                      </h3>
+                      <p class="article-card__excerpt">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                    </div>
+                  </article>
+                </div>
+              {%- when 'page' -%}
+                <div class="search-page__item">
+                  <div class="page-card">
+                    <h3 class="page-card__title">
+                      <a href="{{ item.url }}">{{ item.title }}</a>
+                    </h3>
+                    <p class="page-card__excerpt">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- else -%}
+        <p class="search-page__no-results">
+          {{ 'templates.search.no_results' | t: terms: search.terms }}
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{%- paginate search.results by 12 -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Search Results",
+  "tag": "section",
+  "class": "section-search",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "square",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

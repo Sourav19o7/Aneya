@@ -1,0 +1,164 @@
+<header class="header" data-section-id="{{ section.id }}">
+  <div class="header__container container">
+    <!-- Mobile menu toggle -->
+    <button class="header__menu-toggle" aria-label="{{ 'general.menu' | t }}" data-menu-toggle>
+      {% render 'icon', icon: 'menu' %}
+    </button>
+
+    <!-- Logo -->
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {%- if settings.logo != blank -%}
+          <img
+            src="{{ settings.logo | image_url: width: settings.logo_width | times: 2 }}"
+            alt="{{ shop.name }}"
+            width="{{ settings.logo_width }}"
+            height="auto"
+            loading="eager"
+            class="header__logo-image"
+          >
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="header__nav" role="navigation">
+      <ul class="header__nav-list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="header__nav-item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+            <a href="{{ link.url }}" class="header__nav-link{% if link.active %} is-active{% endif %}">
+              {{ link.title }}
+              {%- if link.links.size > 0 -%}
+                {% render 'icon', icon: 'chevron-down', size: 'small' %}
+              {%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="header__dropdown">
+                {%- for child_link in link.links -%}
+                  <li class="header__dropdown-item">
+                    <a href="{{ child_link.url }}" class="header__dropdown-link{% if child_link.active %} is-active{% endif %}">
+                      {{ child_link.title }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <!-- Header icons -->
+    <div class="header__icons">
+      <!-- Search -->
+      <button class="header__icon-btn" aria-label="{{ 'general.search' | t }}" data-search-toggle>
+        {% render 'icon', icon: 'search' %}
+      </button>
+
+      <!-- Account -->
+      <a href="{{ routes.account_url }}" class="header__icon-btn" aria-label="{{ 'general.account' | t }}">
+        {% render 'icon', icon: 'user' %}
+      </a>
+
+      <!-- Cart -->
+      <a href="{{ routes.cart_url }}" class="header__icon-btn header__cart-btn" aria-label="{{ 'general.cart' | t }}" data-cart-toggle>
+        {% render 'icon', icon: 'cart' %}
+        <span class="header__cart-count{% if cart.item_count == 0 %} is-hidden{% endif %}" data-cart-count>
+          {{ cart.item_count }}
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="header__mobile-nav" data-mobile-nav>
+    <div class="header__mobile-nav-header">
+      <span class="header__mobile-nav-title">{{ 'general.menu' | t }}</span>
+      <button class="header__mobile-nav-close" aria-label="{{ 'accessibility.close' | t }}" data-menu-close>
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+    <nav class="header__mobile-nav-content">
+      <ul class="header__mobile-nav-list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="header__mobile-nav-item">
+            <a href="{{ link.url }}" class="header__mobile-nav-link">
+              {{ link.title }}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="header__mobile-subnav">
+                {%- for child_link in link.links -%}
+                  <li class="header__mobile-subnav-item">
+                    <a href="{{ child_link.url }}" class="header__mobile-subnav-link">
+                      {{ child_link.title }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Search drawer -->
+  <div class="header__search-drawer" data-search-drawer>
+    <div class="header__search-drawer-content">
+      <form action="{{ routes.search_url }}" method="get" class="header__search-form">
+        <input
+          type="search"
+          name="q"
+          placeholder="{{ 'general.search' | t }}"
+          class="header__search-input"
+          autocomplete="off"
+        >
+        <button type="submit" class="header__search-submit">
+          {% render 'icon', icon: 'search' %}
+        </button>
+      </form>
+      <button class="header__search-close" aria-label="{{ 'accessibility.close' | t }}" data-search-close>
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "default": true,
+      "label": "Enable sticky header"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "Logo position",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

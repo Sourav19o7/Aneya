@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Our Story",
+        "text": "Aneya was born from a simple desire - to bring back the authentic taste of ghee that our grandmothers made. In a world of mass-produced dairy, we chose to take the slow path, honoring traditional methods that have been passed down through generations.",
+        "image_position": "right"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "values": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "Our Values"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "heart",
+            "heading": "Authenticity",
+            "text": "We never compromise on tradition"
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "leaf",
+            "heading": "Sustainability",
+            "text": "Ethically sourced, eco-friendly practices"
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "star",
+            "heading": "Quality",
+            "text": "Only the finest ingredients"
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3"]
+    }
+  },
+  "order": ["hero", "main", "values"]
+}

@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "heading": "Our Collections",
+        "image_ratio": "square"
+      }
+    }
+  },
+  "order": ["main"]
+}

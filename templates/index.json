@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Pure. Traditional. Authentic.",
+        "subheading": "Experience the richness of handcrafted A2 cow ghee, made with love using traditional Bilona method",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Our Premium Ghee Collection",
+        "collection": "all",
+        "products_to_show": 4
+      }
+    },
+    "about-section": {
+      "type": "about-brand",
+      "settings": {
+        "heading": "Why Aneya Ghee?",
+        "text": "At Aneya, we believe in preserving the ancient art of ghee-making. Our A2 cow ghee is crafted using the traditional Bilona method, where curd is hand-churned to extract butter, which is then slow-cooked to perfection. This time-honored process ensures that every jar of Aneya ghee is rich in nutrients, full of flavor, and carries the goodness of pure, ethically-sourced milk.",
+        "button_label": "Learn Our Story",
+        "button_link": "shopify://pages/about"
+      }
+    },
+    "benefits": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "The Aneya Difference"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "leaf",
+            "heading": "100% Natural",
+            "text": "No preservatives, no additives - just pure ghee"
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "cow",
+            "heading": "A2 Cow Milk",
+            "text": "Sourced from indigenous Gir cows"
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "handshake",
+            "heading": "Traditional Method",
+            "text": "Authentic Bilona churning process"
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "Small batch, artisan crafted"
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "What Our Customers Say"
+      },
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The aroma and taste of Aneya ghee takes me back to my grandmother's kitchen. This is real ghee!",
+            "author": "Priya S.",
+            "location": "Mumbai"
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally found ghee that my whole family loves. The quality is unmatched.",
+            "author": "Rahul M.",
+            "location": "Delhi"
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Perfect for my daily cooking and Ayurvedic routine. Highly recommended!",
+            "author": "Anjali K.",
+            "location": "Bangalore"
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Aneya Family",
+        "text": "Subscribe to receive recipes, health tips, and exclusive offers"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-collection",
+    "about-section",
+    "benefits",
+    "testimonials",
+    "newsletter"
+  ]
+}

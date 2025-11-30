@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Get in Touch",
+        "text": "Have questions about our products or want to place a bulk order? We'd love to hear from you!"
+      }
+    }
+  },
+  "order": ["main", "contact-form"]
+}

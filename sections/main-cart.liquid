@@ -1,0 +1,154 @@
+<section class="cart" data-section-id="{{ section.id }}">
+  <div class="cart__container container">
+    <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart__form" data-cart-form>
+        <div class="cart__main">
+          <div class="cart__items">
+            <div class="cart__header">
+              <span class="cart__header-product">{{ 'cart.items.product' | t }}</span>
+              <span class="cart__header-price">{{ 'cart.items.price' | t }}</span>
+              <span class="cart__header-quantity">{{ 'cart.items.quantity' | t }}</span>
+              <span class="cart__header-total">{{ 'cart.items.total' | t }}</span>
+            </div>
+
+            {%- for item in cart.items -%}
+              <div class="cart__item" data-cart-item="{{ item.key }}">
+                <div class="cart__item-image">
+                  <a href="{{ item.url }}">
+                    {%- if item.image -%}
+                      <img
+                        src="{{ item.image | image_url: width: 200 }}"
+                        alt="{{ item.image.alt | default: item.product.title }}"
+                        width="100"
+                        height="100"
+                        loading="lazy"
+                      >
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'cart__placeholder-svg' }}
+                    {%- endif -%}
+                  </a>
+                </div>
+
+                <div class="cart__item-details">
+                  <h3 class="cart__item-title">
+                    <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  </h3>
+
+                  {%- if section.settings.show_vendor and item.product.vendor -%}
+                    <p class="cart__item-vendor">{{ item.product.vendor }}</p>
+                  {%- endif -%}
+
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="cart__item-variant">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+
+                  {%- if item.selling_plan_allocation -%}
+                    <p class="cart__item-selling-plan">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                  {%- endif -%}
+                </div>
+
+                <div class="cart__item-price">
+                  {% render 'price', product: item, use_variant: true %}
+                </div>
+
+                <div class="cart__item-quantity">
+                  <div class="cart__quantity-wrapper">
+                    <button
+                      type="button"
+                      class="cart__quantity-btn"
+                      data-quantity-minus
+                      aria-label="{{ 'products.product.decrease_quantity' | t: title: item.product.title }}"
+                    >
+                      {% render 'icon', icon: 'minus' %}
+                    </button>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      class="cart__quantity-input"
+                      data-quantity-input
+                      aria-label="{{ 'products.product.quantity' | t }}"
+                    >
+                    <button
+                      type="button"
+                      class="cart__quantity-btn"
+                      data-quantity-plus
+                      aria-label="{{ 'products.product.increase_quantity' | t: title: item.product.title }}"
+                    >
+                      {% render 'icon', icon: 'plus' %}
+                    </button>
+                  </div>
+                  <button type="button" class="cart__item-remove" data-remove-item aria-label="{{ 'cart.general.remove' | t }}">
+                    {{ 'cart.general.remove' | t }}
+                  </button>
+                </div>
+
+                <div class="cart__item-total">
+                  {{ item.final_line_price | money }}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="cart__sidebar">
+            {%- if section.settings.enable_cart_note -%}
+              <div class="cart__note">
+                <label for="CartNote" class="cart__note-label">{{ 'cart.general.note' | t }}</label>
+                <textarea id="CartNote" name="note" class="cart__note-input">{{ cart.note }}</textarea>
+              </div>
+            {%- endif -%}
+
+            <div class="cart__summary">
+              <div class="cart__subtotal">
+                <span>{{ 'cart.general.subtotal' | t }}</span>
+                <span class="cart__subtotal-value">{{ cart.total_price | money }}</span>
+              </div>
+
+              <p class="cart__taxes-note">{{ 'cart.general.taxes_and_shipping' | t }}</p>
+
+              <button type="submit" name="checkout" class="cart__checkout btn btn--primary btn--full">
+                {{ 'cart.general.checkout' | t }}
+              </button>
+
+              <a href="{{ routes.all_products_collection_url }}" class="cart__continue-shopping link-underline">
+                {{ 'cart.general.continue_shopping' | t }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_note",
+      "default": true,
+      "label": "Enable cart note"
+    }
+  ]
+}
+{% endschema %}

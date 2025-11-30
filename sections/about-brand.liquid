@@ -1,0 +1,105 @@
+<section class="about-brand" data-section-id="{{ section.id }}">
+  <div class="about-brand__container container">
+    <div class="about-brand__grid">
+      {%- if section.settings.image != blank -%}
+        <div class="about-brand__image-wrapper">
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt="{{ section.settings.image.alt | default: section.settings.heading }}"
+            width="800"
+            height="600"
+            loading="lazy"
+            class="about-brand__image"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="about-brand__content">
+        {%- if section.settings.subheading != blank -%}
+          <span class="about-brand__subheading">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="about-brand__heading section-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="about-brand__text rte">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="about-brand__btn btn btn--secondary">
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Brand",
+  "tag": "section",
+  "class": "section-about-brand",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Aneya Ghee?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>At Aneya, we believe in preserving the ancient art of ghee-making. Our A2 cow ghee is crafted using the traditional Bilona method, where curd is hand-churned to extract butter, which is then slow-cooked to perfection.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Learn Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Brand"
+    }
+  ]
+}
+{% endschema %}

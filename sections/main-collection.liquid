@@ -1,0 +1,202 @@
+<section class="collection" data-section-id="{{ section.id }}">
+  <div class="collection__container container">
+    {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+      <div class="collection__toolbar">
+        <div class="collection__results">
+          <p>{{ 'collections.general.items_count' | t: count: collection.products_count }}</p>
+        </div>
+
+        <div class="collection__filters">
+          {%- if section.settings.enable_filtering -%}
+            <button class="collection__filter-toggle btn btn--outline" data-filter-toggle>
+              {% render 'icon', icon: 'filter' %}
+              {{ 'collections.filtering.filter' | t }}
+            </button>
+          {%- endif -%}
+
+          {%- if section.settings.enable_sorting -%}
+            <div class="collection__sort">
+              <label for="SortBy" class="visually-hidden">{{ 'collections.sorting.title' | t }}</label>
+              <select id="SortBy" class="collection__sort-select" data-sort-by>
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value }}" {% if collection.sort_by == option.value %}selected{% endif %}>
+                    {{ option.name }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="collection__main">
+      {%- if section.settings.enable_filtering -%}
+        <aside class="collection__sidebar" data-filter-sidebar>
+          <div class="collection__sidebar-header">
+            <h3>{{ 'collections.filtering.filter' | t }}</h3>
+            <button class="collection__sidebar-close" data-filter-close aria-label="{{ 'accessibility.close' | t }}">
+              {% render 'icon', icon: 'close' %}
+            </button>
+          </div>
+
+          <form class="collection__filters-form" data-filter-form>
+            {%- for filter in collection.filters -%}
+              <div class="collection__filter">
+                <details class="collection__filter-details" open>
+                  <summary class="collection__filter-summary">
+                    {{ filter.label }}
+                    {% render 'icon', icon: 'chevron-down', size: 'small' %}
+                  </summary>
+                  <div class="collection__filter-content">
+                    {%- case filter.type -%}
+                      {%- when 'list' -%}
+                        <ul class="collection__filter-list">
+                          {%- for value in filter.values -%}
+                            <li class="collection__filter-item">
+                              <label class="collection__filter-label">
+                                <input
+                                  type="checkbox"
+                                  name="{{ value.param_name }}"
+                                  value="{{ value.value }}"
+                                  {% if value.active %}checked{% endif %}
+                                  class="collection__filter-checkbox"
+                                >
+                                <span class="collection__filter-text">
+                                  {{ value.label }} ({{ value.count }})
+                                </span>
+                              </label>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- when 'price_range' -%}
+                        <div class="collection__filter-price">
+                          <div class="collection__filter-price-inputs">
+                            <div class="collection__filter-price-field">
+                              <label for="Filter-{{ filter.param_name }}-min">{{ 'collections.filtering.from' | t }}</label>
+                              <input
+                                type="number"
+                                id="Filter-{{ filter.param_name }}-min"
+                                name="{{ filter.min_value.param_name }}"
+                                value="{{ filter.min_value.value | money_without_currency }}"
+                                min="0"
+                                max="{{ filter.range_max | money_without_currency }}"
+                                class="collection__filter-price-input"
+                              >
+                            </div>
+                            <div class="collection__filter-price-field">
+                              <label for="Filter-{{ filter.param_name }}-max">{{ 'collections.filtering.to' | t }}</label>
+                              <input
+                                type="number"
+                                id="Filter-{{ filter.param_name }}-max"
+                                name="{{ filter.max_value.param_name }}"
+                                value="{{ filter.max_value.value | money_without_currency }}"
+                                min="0"
+                                max="{{ filter.range_max | money_without_currency }}"
+                                class="collection__filter-price-input"
+                              >
+                            </div>
+                          </div>
+                        </div>
+                    {%- endcase -%}
+                  </div>
+                </details>
+              </div>
+            {%- endfor -%}
+
+            <div class="collection__filter-actions">
+              <button type="submit" class="btn btn--primary btn--full">{{ 'collections.filtering.apply' | t }}</button>
+              <a href="{{ collection.url }}" class="btn btn--outline btn--full">{{ 'collections.filtering.clear_all' | t }}</a>
+            </div>
+          </form>
+        </aside>
+      {%- endif -%}
+
+      <div class="collection__products">
+        {%- if collection.products.size > 0 -%}
+          <div class="collection__grid" style="--columns: {{ section.settings.columns_desktop }}">
+            {%- for product in collection.products -%}
+              <div class="collection__item">
+                {% render 'product-card', product: product, image_ratio: section.settings.image_ratio %}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        {%- else -%}
+          <div class="collection__empty">
+            <p>{{ 'collections.general.no_matches' | t }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+              {{ 'cart.general.continue_shopping' | t }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "tag": "section",
+  "class": "section-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 12,
+      "label": "Products per page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "square",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "Enable filtering"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "Enable sorting"
+    }
+  ]
+}
+{% endschema %}

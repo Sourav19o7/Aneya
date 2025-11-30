@@ -1,0 +1,20 @@
+<section class="page-404" data-section-id="{{ section.id }}">
+  <div class="page-404__container container">
+    <div class="page-404__content">
+      <h1 class="page-404__title">{{ 'templates.404.title' | t }}</h1>
+      <p class="page-404__text">{{ 'templates.404.subtext' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="page-404__btn btn btn--primary">
+        {{ 'templates.404.link' | t }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "tag": "section",
+  "class": "section-404",
+  "settings": []
+}
+{% endschema %}

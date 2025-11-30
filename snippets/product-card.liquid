@@ -1,0 +1,82 @@
+{%- comment -%}
+  Renders a product card.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - show_vendor: {Boolean} Show product vendor (default: false)
+  - image_ratio: {String} 'adapt', 'square', 'portrait' (default: 'square')
+
+  Usage:
+  {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign image_ratio = image_ratio | default: 'square'
+  assign show_vendor = show_vendor | default: false
+-%}
+
+<div class="product-card">
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="product-card__image-wrapper product-card__image-wrapper--{{ image_ratio }}">
+      {%- if product.featured_media -%}
+        <img
+          src="{{ product.featured_media | image_url: width: 600 }}"
+          alt="{{ product.featured_media.alt | default: product.title }}"
+          width="300"
+          height="300"
+          loading="lazy"
+          class="product-card__image product-card__image--primary"
+        >
+        {%- if product.media[1] != nil -%}
+          <img
+            src="{{ product.media[1] | image_url: width: 600 }}"
+            alt="{{ product.media[1].alt | default: product.title }}"
+            width="300"
+            height="300"
+            loading="lazy"
+            class="product-card__image product-card__image--secondary"
+          >
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder-svg' }}
+      {%- endif -%}
+
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card__badge product-card__badge--sale">
+          {{ 'products.product.on_sale' | t }}
+        </span>
+      {%- endif -%}
+
+      {%- unless product.available -%}
+        <span class="product-card__badge product-card__badge--sold-out">
+          {{ 'products.product.sold_out' | t }}
+        </span>
+      {%- endunless -%}
+    </div>
+
+    <div class="product-card__info">
+      {%- if show_vendor and product.vendor -%}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h3 class="product-card__title">{{ product.title }}</h3>
+
+      <div class="product-card__price">
+        {% render 'price', product: product %}
+      </div>
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="product-card__quick-add btn btn--small"
+    data-quick-add="{{ product.selected_or_first_available_variant.id }}"
+    {% unless product.available %}disabled{% endunless %}
+  >
+    {%- if product.available -%}
+      {{ 'products.product.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'products.product.sold_out' | t }}
+    {%- endif -%}
+  </button>
+</div>
