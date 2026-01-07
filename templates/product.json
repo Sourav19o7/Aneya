@@ -69,7 +69,7 @@
           "settings": {
             "heading": "Why Aneya Ghee?",
             "icon": "heart",
-            "content": "<p><strong>The Aneya Difference:</strong></p><ul><li><strong>A2 Gir Cow Milk:</strong> Sourced from indigenous Gir cows that produce A2 beta-casein protein milk</li><li><strong>Bilona Method:</strong> Traditional hand-churning process that preserves nutrients</li><li><strong>Small Batch:</strong> Made in small batches for quality control</li><li><strong>No Chemicals:</strong> 100% natural, no preservatives or additives</li><li><strong>Grainy Texture:</strong> Authentic texture that indicates pure ghee</li><li><strong>Rich Aroma:</strong> The unmistakable smell of real desi ghee</li></ul><p>It takes 25-30 liters of milk to produce just 1 liter of our ghee, making every jar truly precious.</p>",
+            "content": "<p><strong>Aneya (अनेय) — Gift of God</strong></p><p>Aneya comes from the Sanskrit root meaning 'that which cannot be led astray' — representing purity, nourishment, and unwavering tradition.</p><p><strong>What Makes Aneya A2 Ghee Better:</strong></p><ul><li><strong>Indigenous Cow Sourcing:</strong> Milk sourced only from native Indian cow breeds. Ethical, small-batch collection.</li><li><strong>Traditional Bilona Method:</strong> Cultured curd → churned → slow-cooked ghee. Preserves aroma, nutrients, and medicinal properties.</li><li><strong>Purity-First Process:</strong> No mixing of fats. No chemicals. No shortcuts.</li><li><strong>Nutrient-Rich:</strong> High in Omega-3, natural vitamins A, D, E, K. Supports immunity and metabolism.</li><li><strong>Premium & Traceable:</strong> Clean packaging, transparent sourcing, export-quality standards.</li></ul><p><strong>In One Line:</strong> Aneya is not just ghee — it is nourishment, trust, and prosperity, delivered in its purest form.</p>",
             "page": ""
           }
         }
@@ -90,40 +90,40 @@
     "benefits-section": {
       "type": "icon-blocks",
       "settings": {
-        "heading": "What Makes Our Ghee Special",
-        "subheading": ""
+        "heading": "Why Choose Aneya?",
+        "subheading": "Solving three modern concerns at once"
       },
       "blocks": {
         "block-1": {
           "type": "icon_block",
           "settings": {
-            "icon": "cow",
-            "heading": "A2 Gir Cow Milk",
-            "text": "From indigenous Gir cows, known for A2 protein-rich milk"
+            "icon": "shield",
+            "heading": "Trust in Purity",
+            "text": "No adulteration, no mixed fats. Uncompromised purity from sourcing to packaging."
           }
         },
         "block-2": {
           "type": "icon_block",
           "settings": {
-            "icon": "handshake",
-            "heading": "Bilona Method",
-            "text": "Traditional hand-churning for maximum nutrition"
+            "icon": "leaf",
+            "heading": "Health + Heritage",
+            "text": "Ancient Indian wisdom. Clean, natural fat for digestion, immunity, and strength."
           }
         },
         "block-3": {
           "type": "icon_block",
           "settings": {
-            "icon": "leaf",
-            "heading": "100% Natural",
-            "text": "No preservatives, additives, or artificial ingredients"
+            "icon": "award",
+            "heading": "Premium Experience",
+            "text": "Confidence in what you feed your family. Worthy of daily use and sacred rituals."
           }
         },
         "block-4": {
           "type": "icon_block",
           "settings": {
-            "icon": "award",
-            "heading": "Premium Quality",
-            "text": "Rich, grainy texture with authentic aroma"
+            "icon": "heart",
+            "heading": "Gift of God",
+            "text": "Nourishment, trust, and prosperity — delivered in its purest form."
           }
         }
       },

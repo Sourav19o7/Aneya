@@ -3,9 +3,9 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "subheading_above": "Handcrafted with Love",
-        "heading": "Pure A2 Gir Cow Ghee",
-        "subheading": "Made using the ancient Bilona method, our ghee carries the authentic taste and aroma that takes you back to grandmother's kitchen.",
+        "subheading_above": "Gift of God",
+        "heading": "Aneya - Pure A2 Gir Cow Ghee",
+        "subheading": "From the Sanskrit root Aneya (अनेय), meaning 'that which cannot be led astray' — representing purity, nourishment, and unwavering tradition. Aneya is not just ghee — it is nourishment, trust, and prosperity, delivered in its purest form.",
         "button_label": "Shop Now - Rs. 499",
         "button_link": "shopify://collections/all",
         "content_alignment": "center",
@@ -18,49 +18,49 @@
       "settings": {
         "subheading": "Our Bestseller",
         "heading": "A2 Gir Cow Ghee - 250ml",
-        "text": "<p><strong>Rs. 499</strong> | Free shipping on orders above Rs. 999</p><p>Hand-churned from the milk of indigenous Gir cows using the traditional Bilona method. Each jar contains pure, golden goodness - no preservatives, no additives, just 100% natural ghee.</p>",
+        "text": "<p><strong>Rs. 499</strong> | Free shipping on orders above Rs. 999</p><p>Hand-churned from the milk of indigenous Gir cows using the traditional Bilona method. Each jar contains pure, golden goodness — pure enough for the body and sacred rituals. It's not a trend product — it's timeless nutrition.</p>",
         "button_label": "Add to Cart",
         "button_link": "shopify://products/a2-gir-cow-ghee-250ml",
         "image_position": "left"
       }
     },
-    "benefits": {
+    "why-aneya": {
       "type": "icon-blocks",
       "settings": {
-        "heading": "Why Choose Aneya Ghee?",
-        "subheading": "Every jar is a promise of purity and tradition"
+        "heading": "Why Choose Aneya?",
+        "subheading": "Solving three modern concerns at once"
       },
       "blocks": {
         "block-1": {
           "type": "icon_block",
           "settings": {
-            "icon": "cow",
-            "heading": "A2 Gir Cow Milk",
-            "text": "Sourced exclusively from indigenous Gir cows known for their A2 protein-rich milk"
+            "icon": "shield",
+            "heading": "Trust in Purity",
+            "text": "No adulteration, no mixed fats, no low-grade milk sources. Aneya stands for uncompromised purity, from sourcing to packaging."
           }
         },
         "block-2": {
           "type": "icon_block",
           "settings": {
-            "icon": "handshake",
-            "heading": "Bilona Method",
-            "text": "Traditional hand-churning process that preserves nutrients and enhances flavor"
+            "icon": "leaf",
+            "heading": "Health + Heritage",
+            "text": "Reconnect with ancient Indian wisdom and traditional nourishment. Clean, natural fat that supports digestion, immunity, and strength."
           }
         },
         "block-3": {
           "type": "icon_block",
           "settings": {
-            "icon": "leaf",
-            "heading": "100% Pure & Natural",
-            "text": "No preservatives, no additives, no artificial colors - just pure ghee"
+            "icon": "award",
+            "heading": "Premium Experience",
+            "text": "Confidence in what you feed your family. A sense of prosperity and care. A product worthy of daily use and sacred rituals."
           }
         },
         "block-4": {
           "type": "icon_block",
           "settings": {
             "icon": "heart",
-            "heading": "Small Batch Crafted",
-            "text": "Made in small batches to ensure quality and freshness in every jar"
+            "heading": "Gift of God",
+            "text": "Something pure enough for the body and sacred — nourishment, trust, and prosperity in its purest form."
           }
         }
       },
@@ -77,43 +77,96 @@
         "image_position": "right"
       }
     },
+    "a2-explanation": {
+      "type": "about-brand",
+      "settings": {
+        "subheading": "What is A2 Ghee?",
+        "heading": "Understanding the A2 Difference",
+        "text": "<p><strong>A2 ghee</strong> is made from milk of indigenous Indian cow breeds that naturally produce <strong>A2 beta-casein protein</strong>.</p><p>There are two types of milk proteins:</p><ul><li><strong>A1 protein</strong> — linked to inflammation and digestion issues</li><li><strong>A2 protein</strong> — easier to digest, more natural to the human body</li></ul><p>Indian cows traditionally produce only A2 milk. This is why A2 ghee is:</p><ul><li>Easier to digest</li><li>Better for gut health</li><li>Improved nutrient absorption</li><li>Traditionally recommended in Ayurveda</li></ul>",
+        "button_label": "Shop A2 Ghee",
+        "button_link": "shopify://collections/all",
+        "image_position": "left"
+      }
+    },
     "nutrition": {
       "type": "icon-blocks",
       "settings": {
-        "heading": "Health Benefits of A2 Ghee",
-        "subheading": "Trusted by Ayurveda for thousands of years"
+        "heading": "Why Aneya A2 Ghee is Superior",
+        "subheading": "Not just 'A2 by label' — A2 by philosophy"
       },
       "blocks": {
         "block-1": {
           "type": "icon_block",
           "settings": {
-            "icon": "shield",
-            "heading": "Boosts Immunity",
-            "text": "Rich in antioxidants and vitamins A, D, E & K that strengthen your immune system"
+            "icon": "cow",
+            "heading": "Indigenous Cow Sourcing",
+            "text": "Milk sourced only from native Indian cow breeds. Ethical, small-batch collection from trusted farmers."
           }
         },
         "block-2": {
           "type": "icon_block",
           "settings": {
-            "icon": "heart",
-            "heading": "Aids Digestion",
-            "text": "Contains butyric acid that supports gut health and improves digestion"
+            "icon": "handshake",
+            "heading": "Traditional Bilona Method",
+            "text": "Cultured curd → churned → slow-cooked ghee. Preserves aroma, nutrients, and medicinal properties."
           }
         },
         "block-3": {
           "type": "icon_block",
           "settings": {
-            "icon": "star",
-            "heading": "High Smoke Point",
-            "text": "Perfect for Indian cooking with a smoke point of 250°C - doesn't break down into harmful compounds"
+            "icon": "shield",
+            "heading": "Purity-First Process",
+            "text": "No mixing of fats. No chemicals. No shortcuts. Pure, unadulterated ghee as nature intended."
           }
         },
         "block-4": {
           "type": "icon_block",
           "settings": {
+            "icon": "star",
+            "heading": "Nutrient-Rich",
+            "text": "High in Omega-3, natural vitamins A, D, E, K. Supports immunity and metabolism naturally."
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
+    },
+    "differentiators": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "Premium, Traceable & Honest",
+        "subheading": "Export-quality standards for your family"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "check",
+            "heading": "Clean Packaging",
+            "text": "Premium packaging that preserves freshness and reflects the quality inside."
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "eye",
+            "heading": "Transparent Sourcing",
+            "text": "Know exactly where your ghee comes from. We believe you have the right to know."
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
             "icon": "award",
-            "heading": "Lactose Free",
-            "text": "Suitable for lactose-intolerant individuals as lactose is removed during clarification"
+            "heading": "Export-Quality Standards",
+            "text": "Made to international standards. Premium quality that meets the highest benchmarks."
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "Every jar represents our commitment to bringing you the purest, most authentic ghee possible."
           }
         }
       },
@@ -229,9 +282,11 @@
   "order": [
     "hero",
     "product-highlight",
-    "benefits",
+    "why-aneya",
     "how-its-made",
+    "a2-explanation",
     "nutrition",
+    "differentiators",
     "testimonials",
     "featured-collection",
     "use-cases",

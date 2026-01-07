@@ -3,10 +3,21 @@
     "hero": {
       "type": "image-with-text",
       "settings": {
-        "subheading": "Our Story",
+        "subheading": "Gift of God",
         "heading": "The Aneya Journey",
-        "text": "<p>Aneya was born from a simple desire - to bring back the authentic taste of ghee that our grandmothers made. In a world of mass-produced dairy, we chose to take the slow path, honoring traditional methods that have been passed down through generations.</p><p>Our name 'Aneya' means 'one who cannot be led astray' - representing our unwavering commitment to purity and tradition.</p>",
+        "text": "<p><strong>Aneya</strong> comes from the Sanskrit root <strong>Anēya (अनेय)</strong>, which means 'that which cannot be led astray' — representing purity, nourishment, and unwavering tradition.</p><p><strong>Why Aneya is the right name:</strong></p><ul><li><strong>Culturally rooted:</strong> Draws from Indian/Sanskrit heritage, aligning with ghee's sacred and traditional value</li><li><strong>Modern & global:</strong> Short, soft, feminine, and easy to pronounce worldwide</li><li><strong>Emotionally premium:</strong> Sounds gentle, nourishing, and refined — not aggressive or mass-market</li></ul>",
         "image_position": "right"
+      }
+    },
+    "why-buy": {
+      "type": "about-brand",
+      "settings": {
+        "subheading": "Why Choose Aneya?",
+        "heading": "Three Modern Concerns, One Pure Solution",
+        "text": "<p>A consumer chooses Aneya because it solves three modern concerns at once:</p><p><strong>🌿 Trust in Purity</strong><br>Today's consumers are worried about adulteration, mixed fats, and low-grade milk sources. Aneya stands for uncompromised purity, from sourcing to packaging.</p><p><strong>🌸 Health + Heritage</strong><br>Aneya reconnects people with ancient Indian wisdom and traditional nourishment. Clean, natural fat that supports digestion, immunity, and strength. It's not a trend product — it's timeless nutrition.</p><p><strong>✨ Premium Experience</strong><br>Consumers don't just buy ghee — they buy confidence in what they feed their family, a sense of prosperity and care, and a product worthy of daily use and sacred rituals.</p>",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "image_position": "left"
       }
     },
     "story": {
@@ -14,10 +25,10 @@
       "settings": {
         "subheading": "Our Beginning",
         "heading": "From Farm to Your Table",
-        "text": "<p>It all started with a conversation with our grandmother about how ghee used to taste different - richer, more aromatic, and truly nourishing. We discovered that the secret lay in the traditional Bilona method and the milk from indigenous Gir cows.</p><p>After years of research and working with local farmers in Gujarat, we partnered with small dairy farms that raise Gir cows in their natural environment. These cows are fed natural fodder, treated with love, and never given any hormones or antibiotics.</p><p>Today, every jar of Aneya ghee represents our promise to bring you the same pure, authentic ghee that was once a staple in every Indian household.</p>",
+        "text": "<p>It all started with a conversation with our grandmother about how ghee used to taste different - richer, more aromatic, and truly nourishing. We discovered that the secret lay in the traditional Bilona method and the milk from indigenous Gir cows.</p><p>After years of research and working with local farmers in Gujarat, we partnered with small dairy farms that raise Gir cows in their natural environment. These cows are fed natural fodder, treated with love, and never given any hormones or antibiotics.</p><p>Today, every jar of Aneya ghee represents our promise to bring you the same pure, authentic ghee that was once a staple in every Indian household.</p><p><strong>Aneya is positioned as: \"Gift of God\" — something pure enough for the body and sacred.</strong></p>",
         "button_label": "Shop Now",
         "button_link": "shopify://collections/all",
-        "image_position": "left"
+        "image_position": "right"
       }
     },
     "process": {
@@ -66,43 +77,96 @@
       "type": "main-page",
       "settings": {}
     },
-    "values": {
+    "a2-section": {
+      "type": "about-brand",
+      "settings": {
+        "subheading": "What is A2 Ghee?",
+        "heading": "Understanding the A2 Difference",
+        "text": "<p><strong>A2 ghee</strong> is made from milk of indigenous Indian cow breeds that naturally produce <strong>A2 beta-casein protein</strong>.</p><p>There are two types of milk proteins:</p><ul><li><strong>A1 protein</strong> — linked to inflammation and digestion issues</li><li><strong>A2 protein</strong> — easier to digest, more natural to the human body</li></ul><p><strong>Why A2 Ghee is Superior:</strong></p><ul><li>Easier digestion</li><li>Supports gut health</li><li>Better nutrient absorption</li><li>Traditionally recommended in Ayurveda</li></ul><p>Indian cows traditionally produce only A2 milk.</p>",
+        "button_label": "",
+        "button_link": "",
+        "image_position": "left"
+      }
+    },
+    "differentiators": {
       "type": "icon-blocks",
       "settings": {
-        "heading": "Our Values",
-        "subheading": "What we stand for"
+        "heading": "What Makes Aneya A2 Ghee Better Than Others?",
+        "subheading": "Aneya is not just 'A2 by label' — it is A2 by philosophy"
       },
       "blocks": {
         "block-1": {
           "type": "icon_block",
           "settings": {
-            "icon": "heart",
-            "heading": "Authenticity",
-            "text": "We never compromise on tradition. Every jar is made the way it has been for centuries."
+            "icon": "cow",
+            "heading": "Indigenous Cow Sourcing",
+            "text": "Milk sourced only from native Indian cow breeds. Ethical, small-batch collection."
           }
         },
         "block-2": {
           "type": "icon_block",
           "settings": {
-            "icon": "leaf",
-            "heading": "Sustainability",
-            "text": "Ethically sourced milk, eco-friendly packaging, and support for local farmers."
+            "icon": "handshake",
+            "heading": "Traditional Bilona Method",
+            "text": "Cultured curd → churned → slow-cooked ghee. Preserves aroma, nutrients, and medicinal properties."
           }
         },
         "block-3": {
           "type": "icon_block",
           "settings": {
             "icon": "shield",
-            "heading": "Transparency",
-            "text": "We believe you have the right to know exactly what you're eating."
+            "heading": "Purity-First Process",
+            "text": "No mixing of fats. No chemicals. No shortcuts."
           }
         },
         "block-4": {
           "type": "icon_block",
           "settings": {
+            "icon": "star",
+            "heading": "Nutrient-Rich",
+            "text": "High in Omega-3. Natural vitamins A, D, E, K. Supports immunity and metabolism."
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2", "block-3", "block-4"]
+    },
+    "values": {
+      "type": "icon-blocks",
+      "settings": {
+        "heading": "Premium, Traceable & Honest",
+        "subheading": "Export-quality standards for your family"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "check",
+            "heading": "Clean Packaging",
+            "text": "Premium packaging that preserves freshness and reflects the quality inside."
+          }
+        },
+        "block-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "eye",
+            "heading": "Transparent Sourcing",
+            "text": "Know exactly where your ghee comes from. We believe you have the right to know."
+          }
+        },
+        "block-3": {
+          "type": "icon_block",
+          "settings": {
             "icon": "award",
-            "heading": "Quality",
-            "text": "Small batch production ensures every jar meets our exacting standards."
+            "heading": "Export-Quality Standards",
+            "text": "Made to international standards. Premium quality that meets the highest benchmarks."
+          }
+        },
+        "block-4": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "Every jar represents our commitment to bringing you the purest, most authentic ghee possible."
           }
         }
       },
@@ -111,11 +175,11 @@
     "cta": {
       "type": "newsletter",
       "settings": {
-        "heading": "Experience the Difference",
-        "text": "Try Aneya ghee and taste the tradition. Order your first jar today!",
+        "heading": "Experience the Gift of God",
+        "text": "Aneya is not just ghee — it is nourishment, trust, and prosperity, delivered in its purest form. Try it today!",
         "disclaimer": ""
       }
     }
   },
-  "order": ["hero", "story", "process", "main", "values", "cta"]
+  "order": ["hero", "why-buy", "story", "process", "main", "a2-section", "differentiators", "values", "cta"]
 }

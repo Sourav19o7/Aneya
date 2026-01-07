@@ -206,11 +206,47 @@
     "month_day_year": "%B %d, %Y"
   },
   "aneya": {
+    "brand": {
+      "name": "Aneya",
+      "sanskrit": "अनेय",
+      "tagline": "Gift of God",
+      "meaning": "That which cannot be led astray",
+      "description": "Aneya is not just ghee — it is nourishment, trust, and prosperity, delivered in its purest form.",
+      "origin": "From the Sanskrit root Anēya (अनेय), meaning 'that which cannot be led astray' — representing purity, nourishment, and unwavering tradition."
+    },
     "product": {
       "free_shipping": "Free shipping on orders above Rs. 999",
       "secure_payment": "100% Secure Payment",
-      "authentic": "100% Authentic Bilona Ghee",
-      "returns": "Easy 7-day Returns"
+      "authentic": "100% Authentic A2 Bilona Ghee",
+      "returns": "Easy 7-day Returns",
+      "purity": "Uncompromised Purity"
+    },
+    "value_props": {
+      "trust_heading": "Trust in Purity",
+      "trust_text": "No adulteration, no mixed fats, no low-grade milk sources. Uncompromised purity from sourcing to packaging.",
+      "heritage_heading": "Health + Heritage",
+      "heritage_text": "Ancient Indian wisdom and traditional nourishment. Clean, natural fat that supports digestion, immunity, and strength.",
+      "premium_heading": "Premium Experience",
+      "premium_text": "Confidence in what you feed your family. A sense of prosperity and care. Worthy of daily use and sacred rituals.",
+      "gift_heading": "Gift of God",
+      "gift_text": "Something pure enough for the body and sacred — nourishment, trust, and prosperity in its purest form."
+    },
+    "a2": {
+      "heading": "What is A2 Ghee?",
+      "description": "A2 ghee is made from milk of indigenous Indian cow breeds that naturally produce A2 beta-casein protein.",
+      "a1_protein": "A1 protein — linked to inflammation and digestion issues",
+      "a2_protein": "A2 protein — easier to digest, more natural to the human body",
+      "benefit_1": "Easier digestion",
+      "benefit_2": "Supports gut health",
+      "benefit_3": "Better nutrient absorption",
+      "benefit_4": "Traditionally recommended in Ayurveda"
+    },
+    "differentiators": {
+      "sourcing": "Indigenous Cow Sourcing — Milk sourced only from native Indian cow breeds",
+      "bilona": "Traditional Bilona Method — Cultured curd → churned → slow-cooked ghee",
+      "purity": "Purity-First Process — No mixing of fats, no chemicals, no shortcuts",
+      "nutrients": "Nutrient-Rich — High in Omega-3, natural vitamins A, D, E, K",
+      "traceable": "Premium, Traceable & Honest — Clean packaging, transparent sourcing, export-quality standards"
     },
     "homepage": {
       "bestseller": "Bestseller",
